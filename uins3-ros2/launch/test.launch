@@ -1,0 +1,22 @@
+<launch>
+  <arg name="port" default="/dev/ttyACM0"/>
+  <arg name="baud" default="921600"/>
+  <arg name="stream_IMU" default="true"/>
+
+  <rosparam subst_value="True">
+    inertial_sense_node: { 
+                           port: "$(arg port)",
+                           baud: $(arg baud),
+                           navigation_dt_ms: 4,
+                           stream_INS: false,
+                           stream_IMU: $(arg stream_IMU),
+                           stream_GPS: false,
+                           stream_GPS_info: false,
+                           stream_baro: false,
+                           stream_mag: false,
+                           stream_preint_IMU: false,
+                           dynamic_model: 8
+                         }
+  </rosparam>
+  <node name="inertial_sense_node" pkg="inertial_sense_ros" type="inertial_sense_node" output="screen"/>
+</launch>
